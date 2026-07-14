@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Свободные слоты{% endblock %}
+{% block heading %}Свободные слоты{% endblock %}
+{% block content %}
+{% if numbered %}
+<div class="slot-table">
+    {% for i, slot in numbered %}
+    <div class="slot-row free">
+        <span class="slot-row-time">{{ slot.start.strftime('%Y-%m-%d %H:%M') }}–{{ slot.end.strftime('%H:%M') }}</span>
+        <a class="btn-small" href="{{ url_for('client_book', index=i) }}">Записаться</a>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="empty">Свободных слотов нет.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Отменить запись{% endblock %}
+{% block heading %}Отменить запись{% endblock %}
+{% block content %}
+{% if numbered %}
+<div class="slot-table">
+    {% for i, slot in numbered %}
+    <div class="slot-row occupied">
+        <span class="slot-row-time">{{ slot.start.strftime('%Y-%m-%d %H:%M') }}–{{ slot.end.strftime('%H:%M') }}</span>
+        <span class="slot-row-status">{{ slot.client_name }}</span>
+        <form method="post" action="{{ url_for('client_cancel', index=i) }}">
+            <button type="submit" class="btn-small btn-danger">Отменить</button>
+        </form>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="empty">Активных записей нет.</p>
+{% endif %}
+{% endblock %}

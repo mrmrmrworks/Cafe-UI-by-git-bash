@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Запись на слот{% endblock %}
+{% block heading %}Запись на слот{% endblock %}
+{% block content %}
+<p class="slot-highlight">{{ slot.start.strftime('%Y-%m-%d %H:%M') }}–{{ slot.end.strftime('%H:%M') }}</p>
+<form class="form-card" method="post" action="{{ url_for('client_book', index=index) }}">
+    <label>
+        Ваше имя
+        <input type="text" name="name" required autofocus>
+    </label>
+    <button type="submit">Записаться</button>
+</form>
+{% endblock %}

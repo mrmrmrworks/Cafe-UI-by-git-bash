@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Создать слоты{% endblock %}
+{% block heading %}Создать слоты на день{% endblock %}
+{% block content %}
+<form class="form-card" method="post" action="{{ url_for('master_create') }}">
+    <label>
+        Дата
+        <input type="date" name="date" required>
+    </label>
+    <label>
+        Время начала
+        <input type="time" name="start_time" value="09:00" required>
+    </label>
+    <label>
+        Время окончания
+        <input type="time" name="end_time" value="18:00" required>
+    </label>
+    <label>
+        Длительность слота (мин)
+        <input type="number" name="duration" min="1" value="30" required>
+    </label>
+    <button type="submit">Создать слоты</button>
+</form>
+{% endblock %}

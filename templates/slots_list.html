@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Все слоты{% endblock %}
+{% block heading %}Все слоты{% endblock %}
+{% block content %}
+{% if numbered %}
+<div class="slot-table">
+    {% for i, slot in numbered %}
+    <div class="slot-row {{ 'occupied' if slot.status == 'занят' else 'free' }}">
+        <span class="slot-row-index">{{ i }}</span>
+        <span class="slot-row-time">{{ slot.start.strftime('%Y-%m-%d %H:%M') }}–{{ slot.end.strftime('%H:%M') }}</span>
+        <span class="slot-row-status">
+            {% if slot.status == 'занят' %}Занят: {{ slot.client_name }}{% else %}Свободен{% endif %}
+        </span>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="empty">Слотов пока нет — создайте их в меню мастера.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Расписание на неделю{% endblock %}
+{% block heading %}Сгенерировать расписание на неделю{% endblock %}
+{% block content %}
+<form class="form-card" method="post" action="{{ url_for('master_schedule') }}">
+    <label>
+        Дата начала недели (желательно понедельник)
+        <input type="date" name="week_start" required>
+    </label>
+    <button type="submit">Показать расписание</button>
+</form>
+{% endblock %}

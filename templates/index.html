@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Очередь — главная{% endblock %}
+{% block heading %}Добро пожаловать{% endblock %}
+{% block content %}
+<div class="stats-bar">
+    <div class="stat">
+        <span class="stat-value">{{ total }}</span>
+        <span class="stat-label">всего слотов</span>
+    </div>
+    <div class="stat">
+        <span class="stat-value">{{ free }}</span>
+        <span class="stat-label">свободно</span>
+    </div>
+    <div class="stat">
+        <span class="stat-value">{{ occupied }}</span>
+        <span class="stat-label">занято</span>
+    </div>
+</div>
+
+<div class="card-grid">
+    <a class="action-card" href="{{ url_for('master_menu') }}">
+        <span class="action-title">Я мастер</span>
+        <span class="action-desc">Создать слоты, посмотреть расписание, сгенерировать HTML на неделю</span>
+    </a>
+    <a class="action-card" href="{{ url_for('client_menu') }}">
+        <span class="action-title">Я клиент</span>
+        <span class="action-desc">Посмотреть свободные слоты, записаться или отменить запись</span>
+    </a>
+</div>
+{% endblock %}

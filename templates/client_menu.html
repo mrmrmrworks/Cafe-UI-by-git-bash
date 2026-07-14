@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Меню клиента{% endblock %}
+{% block heading %}Меню клиента{% endblock %}
+{% block content %}
+<div class="card-grid">
+    <a class="action-card" href="{{ url_for('client_free') }}">
+        <span class="action-title">Свободные слоты</span>
+        <span class="action-desc">Посмотреть и записаться на свободный слот</span>
+    </a>
+    <a class="action-card" href="{{ url_for('client_cancel_list') }}">
+        <span class="action-title">Отменить запись</span>
+        <span class="action-desc">Найти свою запись и освободить слот</span>
+    </a>
+</div>
+{% endblock %}

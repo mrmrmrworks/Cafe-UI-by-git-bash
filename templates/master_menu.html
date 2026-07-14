@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Меню мастера{% endblock %}
+{% block heading %}Меню мастера{% endblock %}
+{% block content %}
+<div class="card-grid">
+    <a class="action-card" href="{{ url_for('master_create') }}">
+        <span class="action-title">Создать слоты на день</span>
+        <span class="action-desc">Задать дату, время начала/окончания и длительность слота</span>
+    </a>
+    <a class="action-card" href="{{ url_for('master_slots') }}">
+        <span class="action-title">Показать все слоты</span>
+        <span class="action-desc">Список всех созданных слотов и их статус</span>
+    </a>
+    <a class="action-card" href="{{ url_for('master_schedule') }}">
+        <span class="action-title">Расписание на неделю (HTML)</span>
+        <span class="action-desc">Сгенерировать наглядное расписание по неделям</span>
+    </a>
+</div>
+{% endblock %}
